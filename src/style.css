@@ -16,13 +16,54 @@ html,
 body {
   width: 100%;
   height: 100%;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
-  overflow: hidden;
+  overflow-x: hidden;
   background: #fff7f2;
   color: #141414;
   font-family: 'General Sans', Arial, sans-serif;
+}
+
+body.speaker-view {
+  overflow: hidden;
+}
+
+.page-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(75, 137, 198, 0.68) 0%, rgba(39, 84, 132, 0.48) 18%, rgba(19, 44, 78, 0) 38%),
+    radial-gradient(circle at 50% 50%, rgba(14, 29, 55, 0.98) 0%, rgba(18, 39, 68, 0.96) 44%, #0b1526 100%),
+    #0b1526;
+}
+
+.speaker-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(116, 129, 148, 0.42) 0%, rgba(58, 70, 91, 0.32) 18%, rgba(15, 20, 31, 0) 38%),
+    radial-gradient(circle at 50% 50%, #17202f 0%, #101722 48%, #090d14 100%),
+    #090d14;
+}
+
+body.speaker-view .site-header,
+body.speaker-view .brand,
+body.speaker-view .main-nav a,
+body.speaker-view .header-action {
+  color: #f8efe6;
 }
 
 .preloader {
@@ -70,10 +111,11 @@ body {
 
 .model-section {
   position: relative;
+  z-index: 2;
   width: 100%;
   height: 100vh;
   min-height: 680px;
-  background: #fff7f2;
+  background: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -136,7 +178,7 @@ body {
 }
 
 #canvas-container {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 1;
   width: 100%;
@@ -145,6 +187,12 @@ body {
 
 canvas {
   display: block;
+  cursor: default;
+  touch-action: pan-y;
+}
+
+canvas:active {
+  cursor: grabbing;
 }
 
 .hero-copy {
@@ -155,6 +203,85 @@ canvas {
   margin-right: auto;
   opacity: 0;
   transform: translateX(-44px);
+}
+
+.detail-section {
+  position: relative;
+  z-index: 2;
+  min-height: 130vh;
+  padding: 120px clamp(24px, 7vw, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.speaker-section {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  padding: 120px clamp(24px, 7vw, 96px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #f8efe6;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.speaker-section.is-active {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.speaker-copy {
+  width: min(34vw, 430px);
+  opacity: 0;
+  transform: translateX(42px);
+}
+
+.speaker-copy h2 {
+  max-width: 9ch;
+  font-size: clamp(42px, 5.6vw, 78px);
+  line-height: 0.96;
+  font-weight: 700;
+}
+
+.speaker-copy p:not(.eyebrow) {
+  max-width: 390px;
+  margin-top: 20px;
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.5;
+  color: rgba(248, 239, 230, 0.78);
+}
+
+.speaker-parts {
+  max-width: 420px;
+  margin-top: 34px;
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  color: rgba(248, 239, 230, 0.84);
+  font-size: 14px;
+}
+
+.speaker-parts li {
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(248, 239, 230, 0.18);
+}
+
+.speaker-back {
+  min-height: 48px;
+  margin-top: 36px;
+  padding: 0 24px;
+  border: 1px solid rgba(248, 239, 230, 0.3);
+  background: transparent;
+  color: #f8efe6;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
 }
 
 .eyebrow {
@@ -197,6 +324,34 @@ canvas {
   .model-section {
     min-height: 720px;
     align-items: center;
+  }
+
+  .detail-section {
+    min-height: 120vh;
+    padding: 96px 22px 72px;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .speaker-section {
+    padding: 96px 22px 48px;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .speaker-copy {
+    width: min(82vw, 320px);
+  }
+
+  .speaker-copy h2 {
+    max-width: 9ch;
+    font-size: clamp(34px, 9.5vw, 48px);
+    line-height: 0.96;
+  }
+
+  .speaker-copy p:not(.eyebrow) {
+    max-width: 300px;
+    font-size: 14px;
   }
 
   .site-header {
